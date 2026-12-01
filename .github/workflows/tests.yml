@@ -31,6 +31,8 @@ jobs:
         env:
           # stop if an extension can't be installed
           fail-fast: true
+          # setup-php fails to build an extension from a commit if this is empty
+          APCU_PATH: .
       # no single lock file fits all these versions, so resolve the dependencies for each one
       - run: composer update --no-interaction --no-progress
       - run: vendor/bin/phpunit
