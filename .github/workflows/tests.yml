@@ -25,7 +25,7 @@ jobs:
       - uses: shivammathur/setup-php@v2
         with:
           php-version: ${{ matrix.php }}
-          extensions: mbstring, ${{ matrix.apcu || 'apcu' }}
+          extensions: mbstring, pcntl, posix, ${{ matrix.apcu || 'apcu' }}
           ini-values: apc.enable_cli=1
           coverage: none
         env:

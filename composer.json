@@ -12,6 +12,9 @@
     "autoload": {
       "psr-4": { "fabiomsouto\\phuse\\": "src" }
     },
+    "autoload-dev": {
+      "psr-4": { "fabiomsouto\\phuse\\": "tests" }
+    },
     "suggest": {
         "ext-apcu": "Needed for APC-backed fuses"
     },
