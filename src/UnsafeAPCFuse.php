@@ -46,10 +46,16 @@ class UnsafeAPCFuse implements Fuse
 
     /**
      * Request the fuse to melt.
-     * @return bool|void
+     * Melting a blown fuse has no effect: it neither delays the restart nor notifies the observers again.
+     * @return void
      */
     public function melt()
     {
+        // this also restarts the fuse if the restart period is over, so that this melt counts towards a new window.
+        if ($this->blown()) {
+            return;
+        }
+
         $now = $this->currentTimeMS();
         $melts = $this->getMeltHistory($this->name);
         $melts[] = $now;
@@ -196,8 +202,10 @@ class UnsafeAPCFuse implements Fuse
      * @param $restart
      */
     private function meltFuse($name, $restart) {
-        apcu_store("$name-state", "blown");
+        // the restart time must be in place before the state changes. otherwise, another process could see
+        // a blown fuse without a restart time, and restart it right away.
         apcu_store("$name-restart", $this->currentTimeMS() + $restart);
+        apcu_store("$name-state", "blown");
     }
 
     /**
@@ -221,7 +229,7 @@ class UnsafeAPCFuse implements Fuse
      */
     public function attach(SplObserver $observer): void
     {
-        $this->observers->attach($observer);
+        $this->observers[$observer] = null;
     }
 
     /**
@@ -235,18 +243,20 @@ class UnsafeAPCFuse implements Fuse
      */
     public function detach(SplObserver $observer): void
     {
-        $this->observers->detach($observer);
+        unset($this->observers[$observer]);
     }
 
     /**
-     * Notify an observer
+     * Notify all the observers
      * @link http://php.net/manual/en/splsubject.notify.php
      * @return void
      * @since 5.1.0
      */
     public function notify(): void
     {
-        foreach($this->observers as $observer) {
+        // SplObjectStorage has a single internal cursor, so iterate over a copy. otherwise, observers would be skipped
+        // when one of them detaches itself, or triggers another notification.
+        foreach (iterator_to_array($this->observers, false) as $observer) {
             $observer->update($this);
         }
     }

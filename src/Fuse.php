@@ -14,7 +14,8 @@ interface Fuse extends \SplSubject {
 
     /**
      * Request the fuse to melt.
-     * @return bool
+     * Melting a blown fuse has no effect.
+     * @return void
      */
     public function melt();
 
@@ -37,7 +38,8 @@ interface Fuse extends \SplSubject {
     public function getName();
 
     /**
-     * Get the maximum number of melts (restarts) this fuse should tolerate per time-interval.
+     * Get the maximum number of melts this fuse should tolerate per time-interval.
+     * The fuse blows on the next melt, i.e. melt number M + 1.
      * @return integer
      */
     public function getM();

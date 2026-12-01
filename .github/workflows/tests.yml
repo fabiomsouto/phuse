@@ -1,0 +1,36 @@
+name: Tests
+
+on:
+  push:
+    branches: [master, develop]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  phpunit:
+    name: PHP ${{ matrix.php }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['7.1', '7.2', '7.3', '7.4', '8.0', '8.1', '8.2', '8.3', '8.4', '8.5']
+        include:
+          # APCu 5.1.28 doesn't build on PHP 8.6, so use a later commit. move 8.6 to the list above when there's a release
+          - php: '8.6'
+            apcu: apcu-krakjoe/apcu@5f76aa6322da038885e4eeb2b59f9708a4266206
+    steps:
+      - uses: actions/checkout@v7
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: mbstring, ${{ matrix.apcu || 'apcu' }}
+          ini-values: apc.enable_cli=1
+          coverage: none
+        env:
+          # stop if an extension can't be installed
+          fail-fast: true
+      # no single lock file fits all these versions, so resolve the dependencies for each one
+      - run: composer update --no-interaction --no-progress
+      - run: vendor/bin/phpunit
