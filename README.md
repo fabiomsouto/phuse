@@ -190,7 +190,69 @@ Keep in mind, notifying observers can take a long time. As such, keep the update
 a lot of observers in each fuse, as notifying all of them is an O(n) operation.
 
 ## Performance
-This will be available soon.
+These results are from PHP 8.5.13 and APCu 5.1.28, on a Linux laptop with 6 cores and 12 threads. Expect different numbers on
+your hardware, but a similar picture. The [benchmarks](benchmarks/bench.php) and all the [results](benchmarks/results.json)
+are in this repository.
+
+### What does a fuse buy me?
+This simulates 8 workers that get 400 requests per second. Each request calls a dependency that takes 5 ms, until it goes
+down for 3 seconds, and calls time out after 250 ms. The fuse has `$M = 3`, `$T = 1000` and `$R = 1000`.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="benchmarks/charts/outage-dark.svg">
+  <img src="benchmarks/charts/outage-light.svg" alt="Response time over time, with and without a fuse, when a dependency goes down for 3 seconds. It peaks at 2.8 seconds without a fuse, and at 0.5 seconds with a fuse.">
+</picture>
+
+| | No fuse | ApcuFuse |
+|---|---:|---:|
+| Requests slower than 100 ms, out of 4,000 | 1,544 | 309 |
+| Slowest response | 2.8 s | 0.5 s |
+| Slow requests after the dependency is back | for 0.9 s | none |
+
+Without a fuse, all the workers wait for the dependency, and requests queue up behind them. With a fuse, only a few requests
+wait for it, each time that the fuse restarts. The others fail fast.
+
+**Choose `$M` and `$T` for your workload.** Workers that wait for a timeout can't melt the fuse more often than they time
+out: at most about `workers * $T / timeout` times in a window, or once per worker if `$T` is shorter than the timeout. `$M`
+must be lower than that. With the defaults (`$M = 10`, `$T = 100`), the fuse never blows in this simulation, as 8 workers
+can't melt it more than 10 times in 100 ms.
+
+### What does each call cost?
+With `$M = 10`, for a single process:
+
+| | ApcuFuse | UnsafeAPCFuse |
+|---|---:|---:|
+| `ok()` on a good fuse | 0.11 µs | 0.10 µs |
+| `ok()` on a blown fuse | 0.21 µs | 0.32 µs |
+| `melt()` on a good fuse | 1.57 µs | 1.65 µs |
+| `melt()` on a blown fuse | 0.22 µs | 0.33 µs |
+
+The cost of `melt()` depends on `$M`, as it looks at as many melts. This is with `$M` melts in the window:
+
+| `$M` | ApcuFuse | UnsafeAPCFuse |
+|---:|---:|---:|
+| 1 | 0.90 µs | 0.99 µs |
+| 10 | 1.56 µs | 1.65 µs |
+| 100 | 7.99 µs | 7.86 µs |
+| 1,000 | 72 µs | 69 µs |
+
+### What if many processes use the same fuse?
+They wait for each other, as APCu locks its memory. This is the worst case, where the processes do nothing but call `ok()`
+on a good fuse. Together, 12 processes make 8.4 million calls per second with ApcuFuse.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="benchmarks/charts/contention-dark.svg">
+  <img src="benchmarks/charts/contention-light.svg" alt="Cost of ok() by how many processes call it non-stop. With 12 processes, it costs 1.43 microseconds with ApcuFuse, and 0.95 with UnsafeAPCFuse.">
+</picture>
+
+### Are concurrent melts counted?
+ApcuFuse counts all of them. UnsafeAPCFuse loses melts that happen at about the same time, e.g. when many requests time out
+together.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="benchmarks/charts/burst-dark.svg">
+  <img src="benchmarks/charts/burst-light.svg" alt="How often 12 melts from different processes blow a fuse that tolerates 10, by how spread out they are. ApcuFuse always blows. UnsafeAPCFuse never blows if they happen within 10 microseconds, and almost always if they are spread over 10 milliseconds or more.">
+</picture>
 
 ## Tests
 Some PHPUnit tests are provided. To run them, you need APCu enabled on the command line (on PHP 7.1 and 7.2, use
