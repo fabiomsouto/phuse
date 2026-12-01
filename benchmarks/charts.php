@@ -12,15 +12,15 @@ const LEFT = 56;
 const TOP = 92;
 const BOTTOM = 52;
 
-// a fuse has the same color in every chart
+// a fuse has the same color in every chart. the backgrounds are the ones that GitHub uses
 const THEMES = [
     'light' => [
-        'surface' => '#fcfcfb', 'ink' => '#0b0b0b', 'secondary' => '#52514e', 'grid' => '#e1e0d9', 'axis' => '#c3c2b7',
-        'ApcuFuse' => '#2a78d6', 'UnsafeAPCFuse' => '#eb6834', 'No fuse' => '#898781', 'band' => '#f0efec',
+        'surface' => '#ffffff', 'ink' => '#1f2328', 'secondary' => '#59636e', 'grid' => '#e4e8ec', 'axis' => '#c8d0d8',
+        'ApcuFuse' => '#2a78d6', 'UnsafeAPCFuse' => '#eb6834', 'No fuse' => '#898781', 'band' => '#f2f4f7',
     ],
     'dark' => [
-        'surface' => '#1a1a19', 'ink' => '#f0efec', 'secondary' => '#c3c2b7', 'grid' => '#2c2c2a', 'axis' => '#383835',
-        'ApcuFuse' => '#3987e5', 'UnsafeAPCFuse' => '#d95926', 'No fuse' => '#898781', 'band' => '#262625',
+        'surface' => '#0d1117', 'ink' => '#f0f6fc', 'secondary' => '#9198a1', 'grid' => '#21262d', 'axis' => '#3d444d',
+        'ApcuFuse' => '#3987e5', 'UnsafeAPCFuse' => '#d95926', 'No fuse' => '#898781', 'band' => '#161b22',
     ],
 ];
 

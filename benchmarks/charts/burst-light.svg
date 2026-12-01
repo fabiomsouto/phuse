@@ -1,43 +1,43 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 320" width="720" height="320" role="img" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif"><title>How often a burst of melts blows the fuse, by how spread out the melts are. ApcuFuse always blows.</title>
-<rect width="720" height="320" rx="6" fill="#fcfcfb"/>
-<text x="16.0" y="26.0" fill="#0b0b0b" text-anchor="start" font-size="15" font-weight="600">Does a burst of failures blow the fuse?</text>
-<text x="16.0" y="45.0" fill="#52514e" text-anchor="start" font-size="12">How often 12 processes that melt once each blow a fuse with M = 10</text>
-<line x1="56.0" y1="268.0" x2="600.0" y2="268.0" stroke="#c3c2b7" stroke-width="1"/>
-<text x="48.0" y="272.0" fill="#52514e" text-anchor="end" font-size="12" style="font-variant-numeric: tabular-nums">0%</text>
-<line x1="56.0" y1="224.0" x2="600.0" y2="224.0" stroke="#e1e0d9" stroke-width="1"/>
-<text x="48.0" y="228.0" fill="#52514e" text-anchor="end" font-size="12" style="font-variant-numeric: tabular-nums">25%</text>
-<line x1="56.0" y1="180.0" x2="600.0" y2="180.0" stroke="#e1e0d9" stroke-width="1"/>
-<text x="48.0" y="184.0" fill="#52514e" text-anchor="end" font-size="12" style="font-variant-numeric: tabular-nums">50%</text>
-<line x1="56.0" y1="136.0" x2="600.0" y2="136.0" stroke="#e1e0d9" stroke-width="1"/>
-<text x="48.0" y="140.0" fill="#52514e" text-anchor="end" font-size="12" style="font-variant-numeric: tabular-nums">75%</text>
-<line x1="56.0" y1="92.0" x2="600.0" y2="92.0" stroke="#e1e0d9" stroke-width="1"/>
-<text x="48.0" y="96.0" fill="#52514e" text-anchor="end" font-size="12" style="font-variant-numeric: tabular-nums">100%</text>
+<rect width="720" height="320" rx="6" fill="#ffffff"/>
+<text x="16.0" y="26.0" fill="#1f2328" text-anchor="start" font-size="15" font-weight="600">Does a burst of failures blow the fuse?</text>
+<text x="16.0" y="45.0" fill="#59636e" text-anchor="start" font-size="12">How often 12 processes that melt once each blow a fuse with M = 10</text>
+<line x1="56.0" y1="268.0" x2="600.0" y2="268.0" stroke="#c8d0d8" stroke-width="1"/>
+<text x="48.0" y="272.0" fill="#59636e" text-anchor="end" font-size="12" style="font-variant-numeric: tabular-nums">0%</text>
+<line x1="56.0" y1="224.0" x2="600.0" y2="224.0" stroke="#e4e8ec" stroke-width="1"/>
+<text x="48.0" y="228.0" fill="#59636e" text-anchor="end" font-size="12" style="font-variant-numeric: tabular-nums">25%</text>
+<line x1="56.0" y1="180.0" x2="600.0" y2="180.0" stroke="#e4e8ec" stroke-width="1"/>
+<text x="48.0" y="184.0" fill="#59636e" text-anchor="end" font-size="12" style="font-variant-numeric: tabular-nums">50%</text>
+<line x1="56.0" y1="136.0" x2="600.0" y2="136.0" stroke="#e4e8ec" stroke-width="1"/>
+<text x="48.0" y="140.0" fill="#59636e" text-anchor="end" font-size="12" style="font-variant-numeric: tabular-nums">75%</text>
+<line x1="56.0" y1="92.0" x2="600.0" y2="92.0" stroke="#e4e8ec" stroke-width="1"/>
+<text x="48.0" y="96.0" fill="#59636e" text-anchor="end" font-size="12" style="font-variant-numeric: tabular-nums">100%</text>
 <path d="M76.3,268.0 V96.0 Q76.3,92.0 80.3,92.0 H96.3 Q100.3,92.0 100.3,96.0 V268.0 Z" fill="#2a78d6"/>
-<text x="114.3" y="263.0" fill="#0b0b0b" text-anchor="middle" font-size="12">0%</text>
+<text x="114.3" y="263.0" fill="#1f2328" text-anchor="middle" font-size="12">0%</text>
 <path d="M167.0,268.0 V96.0 Q167.0,92.0 171.0,92.0 H187.0 Q191.0,92.0 191.0,96.0 V268.0 Z" fill="#2a78d6"/>
-<text x="205.0" y="263.0" fill="#0b0b0b" text-anchor="middle" font-size="12">0%</text>
+<text x="205.0" y="263.0" fill="#1f2328" text-anchor="middle" font-size="12">0%</text>
 <path d="M257.7,268.0 V96.0 Q257.7,92.0 261.7,92.0 H277.7 Q281.7,92.0 281.7,96.0 V268.0 Z" fill="#2a78d6"/>
 <path d="M283.7,268.0 V268.0 Q283.7,264.5 287.2,264.5 H304.1 Q307.7,264.5 307.7,268.0 V268.0 Z" fill="#eb6834"/>
-<text x="295.7" y="259.5" fill="#0b0b0b" text-anchor="middle" font-size="12">2%</text>
+<text x="295.7" y="259.5" fill="#1f2328" text-anchor="middle" font-size="12">2%</text>
 <path d="M348.3,268.0 V96.0 Q348.3,92.0 352.3,92.0 H368.3 Q372.3,92.0 372.3,96.0 V268.0 Z" fill="#2a78d6"/>
 <path d="M374.3,268.0 V111.5 Q374.3,107.5 378.3,107.5 H394.3 Q398.3,107.5 398.3,111.5 V268.0 Z" fill="#eb6834"/>
-<text x="386.3" y="102.5" fill="#0b0b0b" text-anchor="middle" font-size="12">91%</text>
+<text x="386.3" y="102.5" fill="#1f2328" text-anchor="middle" font-size="12">91%</text>
 <path d="M439.0,268.0 V96.0 Q439.0,92.0 443.0,92.0 H459.0 Q463.0,92.0 463.0,96.0 V268.0 Z" fill="#2a78d6"/>
 <path d="M465.0,268.0 V97.8 Q465.0,93.8 469.0,93.8 H485.0 Q489.0,93.8 489.0,97.8 V268.0 Z" fill="#eb6834"/>
-<text x="477.0" y="88.8" fill="#0b0b0b" text-anchor="middle" font-size="12">99%</text>
+<text x="477.0" y="88.8" fill="#1f2328" text-anchor="middle" font-size="12">99%</text>
 <path d="M529.7,268.0 V96.0 Q529.7,92.0 533.7,92.0 H549.7 Q553.7,92.0 553.7,96.0 V268.0 Z" fill="#2a78d6"/>
 <path d="M555.7,268.0 V96.0 Q555.7,92.0 559.7,92.0 H575.7 Q579.7,92.0 579.7,96.0 V268.0 Z" fill="#eb6834"/>
-<text x="567.7" y="87.0" fill="#0b0b0b" text-anchor="middle" font-size="12">100%</text>
-<text x="101.3" y="286.0" fill="#52514e" text-anchor="middle" font-size="12">same instant</text>
-<text x="192.0" y="286.0" fill="#52514e" text-anchor="middle" font-size="12">10 µs</text>
-<text x="282.7" y="286.0" fill="#52514e" text-anchor="middle" font-size="12">100 µs</text>
-<text x="373.3" y="286.0" fill="#52514e" text-anchor="middle" font-size="12">1 ms</text>
-<text x="464.0" y="286.0" fill="#52514e" text-anchor="middle" font-size="12">10 ms</text>
-<text x="554.7" y="286.0" fill="#52514e" text-anchor="middle" font-size="12">50 ms</text>
-<text x="328.0" y="308.0" fill="#52514e" text-anchor="middle" font-size="12">the melts are spread over</text>
+<text x="567.7" y="87.0" fill="#1f2328" text-anchor="middle" font-size="12">100%</text>
+<text x="101.3" y="286.0" fill="#59636e" text-anchor="middle" font-size="12">same instant</text>
+<text x="192.0" y="286.0" fill="#59636e" text-anchor="middle" font-size="12">10 µs</text>
+<text x="282.7" y="286.0" fill="#59636e" text-anchor="middle" font-size="12">100 µs</text>
+<text x="373.3" y="286.0" fill="#59636e" text-anchor="middle" font-size="12">1 ms</text>
+<text x="464.0" y="286.0" fill="#59636e" text-anchor="middle" font-size="12">10 ms</text>
+<text x="554.7" y="286.0" fill="#59636e" text-anchor="middle" font-size="12">50 ms</text>
+<text x="328.0" y="308.0" fill="#59636e" text-anchor="middle" font-size="12">the melts are spread over</text>
 <rect x="16" y="56" width="12" height="4" rx="2" fill="#2a78d6"/>
-<text x="34.0" y="62.0" fill="#52514e" text-anchor="start" font-size="12">ApcuFuse</text>
+<text x="34.0" y="62.0" fill="#59636e" text-anchor="start" font-size="12">ApcuFuse</text>
 <rect x="107" y="56" width="12" height="4" rx="2" fill="#eb6834"/>
-<text x="125.6" y="62.0" fill="#52514e" text-anchor="start" font-size="12">UnsafeAPCFuse</text>
-<text x="610.0" y="96.0" fill="#0b0b0b" text-anchor="start" font-size="12">ApcuFuse: 100%</text>
+<text x="125.6" y="62.0" fill="#59636e" text-anchor="start" font-size="12">UnsafeAPCFuse</text>
+<text x="610.0" y="96.0" fill="#1f2328" text-anchor="start" font-size="12">ApcuFuse: 100%</text>
 </svg>

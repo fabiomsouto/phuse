@@ -1,43 +1,43 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 320" width="720" height="320" role="img" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif"><title>Cost of ok() by how many processes call it non-stop</title>
-<rect width="720" height="320" rx="6" fill="#fcfcfb"/>
-<text x="16.0" y="26.0" fill="#0b0b0b" text-anchor="start" font-size="15" font-weight="600">What does ok() cost when many processes call it non-stop?</text>
-<text x="16.0" y="45.0" fill="#52514e" text-anchor="start" font-size="12">Microseconds per call, as seen by each process</text>
-<line x1="56.0" y1="268.0" x2="552.0" y2="268.0" stroke="#c3c2b7" stroke-width="1"/>
-<text x="48.0" y="272.0" fill="#52514e" text-anchor="end" font-size="12" style="font-variant-numeric: tabular-nums">0</text>
-<line x1="56.0" y1="209.3" x2="552.0" y2="209.3" stroke="#e1e0d9" stroke-width="1"/>
-<text x="48.0" y="213.3" fill="#52514e" text-anchor="end" font-size="12" style="font-variant-numeric: tabular-nums">0.5</text>
-<line x1="56.0" y1="150.7" x2="552.0" y2="150.7" stroke="#e1e0d9" stroke-width="1"/>
-<text x="48.0" y="154.7" fill="#52514e" text-anchor="end" font-size="12" style="font-variant-numeric: tabular-nums">1.0</text>
-<line x1="56.0" y1="92.0" x2="552.0" y2="92.0" stroke="#e1e0d9" stroke-width="1"/>
-<text x="48.0" y="96.0" fill="#52514e" text-anchor="end" font-size="12" style="font-variant-numeric: tabular-nums">1.5</text>
-<text x="97.3" y="286.0" fill="#52514e" text-anchor="middle" font-size="12">1</text>
-<text x="138.7" y="286.0" fill="#52514e" text-anchor="middle" font-size="12">2</text>
-<text x="221.3" y="286.0" fill="#52514e" text-anchor="middle" font-size="12">4</text>
-<text x="304.0" y="286.0" fill="#52514e" text-anchor="middle" font-size="12">6</text>
-<text x="386.7" y="286.0" fill="#52514e" text-anchor="middle" font-size="12">8</text>
-<text x="469.3" y="286.0" fill="#52514e" text-anchor="middle" font-size="12">10</text>
-<text x="552.0" y="286.0" fill="#52514e" text-anchor="middle" font-size="12">12</text>
-<text x="304.0" y="308.0" fill="#52514e" text-anchor="middle" font-size="12">processes</text>
+<rect width="720" height="320" rx="6" fill="#ffffff"/>
+<text x="16.0" y="26.0" fill="#1f2328" text-anchor="start" font-size="15" font-weight="600">What does ok() cost when many processes call it non-stop?</text>
+<text x="16.0" y="45.0" fill="#59636e" text-anchor="start" font-size="12">Microseconds per call, as seen by each process</text>
+<line x1="56.0" y1="268.0" x2="552.0" y2="268.0" stroke="#c8d0d8" stroke-width="1"/>
+<text x="48.0" y="272.0" fill="#59636e" text-anchor="end" font-size="12" style="font-variant-numeric: tabular-nums">0</text>
+<line x1="56.0" y1="209.3" x2="552.0" y2="209.3" stroke="#e4e8ec" stroke-width="1"/>
+<text x="48.0" y="213.3" fill="#59636e" text-anchor="end" font-size="12" style="font-variant-numeric: tabular-nums">0.5</text>
+<line x1="56.0" y1="150.7" x2="552.0" y2="150.7" stroke="#e4e8ec" stroke-width="1"/>
+<text x="48.0" y="154.7" fill="#59636e" text-anchor="end" font-size="12" style="font-variant-numeric: tabular-nums">1.0</text>
+<line x1="56.0" y1="92.0" x2="552.0" y2="92.0" stroke="#e4e8ec" stroke-width="1"/>
+<text x="48.0" y="96.0" fill="#59636e" text-anchor="end" font-size="12" style="font-variant-numeric: tabular-nums">1.5</text>
+<text x="97.3" y="286.0" fill="#59636e" text-anchor="middle" font-size="12">1</text>
+<text x="138.7" y="286.0" fill="#59636e" text-anchor="middle" font-size="12">2</text>
+<text x="221.3" y="286.0" fill="#59636e" text-anchor="middle" font-size="12">4</text>
+<text x="304.0" y="286.0" fill="#59636e" text-anchor="middle" font-size="12">6</text>
+<text x="386.7" y="286.0" fill="#59636e" text-anchor="middle" font-size="12">8</text>
+<text x="469.3" y="286.0" fill="#59636e" text-anchor="middle" font-size="12">10</text>
+<text x="552.0" y="286.0" fill="#59636e" text-anchor="middle" font-size="12">12</text>
+<text x="304.0" y="308.0" fill="#59636e" text-anchor="middle" font-size="12">processes</text>
 <rect x="16" y="56" width="12" height="4" rx="2" fill="#2a78d6"/>
-<text x="34.0" y="62.0" fill="#52514e" text-anchor="start" font-size="12">ApcuFuse</text>
+<text x="34.0" y="62.0" fill="#59636e" text-anchor="start" font-size="12">ApcuFuse</text>
 <rect x="107" y="56" width="12" height="4" rx="2" fill="#eb6834"/>
-<text x="125.6" y="62.0" fill="#52514e" text-anchor="start" font-size="12">UnsafeAPCFuse</text>
+<text x="125.6" y="62.0" fill="#59636e" text-anchor="start" font-size="12">UnsafeAPCFuse</text>
 <polyline points="97.3,256.3 138.7,246.9 221.3,211.7 304.0,198.8 386.7,184.7 469.3,169.4 552.0,156.5" fill="none" stroke="#eb6834" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-<circle cx="97.3" cy="256.3" r="4.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/>
-<circle cx="138.7" cy="246.9" r="4.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/>
-<circle cx="221.3" cy="211.7" r="4.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/>
-<circle cx="304.0" cy="198.8" r="4.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/>
-<circle cx="386.7" cy="184.7" r="4.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/>
-<circle cx="469.3" cy="169.4" r="4.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/>
-<circle cx="552.0" cy="156.5" r="4.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/>
-<text x="564.0" y="160.5" fill="#0b0b0b" text-anchor="start" font-size="12">UnsafeAPCFuse 0.95 µs</text>
+<circle cx="97.3" cy="256.3" r="4.5" fill="#eb6834" stroke="#ffffff" stroke-width="2"/>
+<circle cx="138.7" cy="246.9" r="4.5" fill="#eb6834" stroke="#ffffff" stroke-width="2"/>
+<circle cx="221.3" cy="211.7" r="4.5" fill="#eb6834" stroke="#ffffff" stroke-width="2"/>
+<circle cx="304.0" cy="198.8" r="4.5" fill="#eb6834" stroke="#ffffff" stroke-width="2"/>
+<circle cx="386.7" cy="184.7" r="4.5" fill="#eb6834" stroke="#ffffff" stroke-width="2"/>
+<circle cx="469.3" cy="169.4" r="4.5" fill="#eb6834" stroke="#ffffff" stroke-width="2"/>
+<circle cx="552.0" cy="156.5" r="4.5" fill="#eb6834" stroke="#ffffff" stroke-width="2"/>
+<text x="564.0" y="160.5" fill="#1f2328" text-anchor="start" font-size="12">UnsafeAPCFuse 0.95 µs</text>
 <polyline points="97.3,253.9 138.7,241.0 221.3,185.9 304.0,163.6 386.7,138.9 469.3,119.0 552.0,100.2" fill="none" stroke="#2a78d6" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-<circle cx="97.3" cy="253.9" r="4.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
-<circle cx="138.7" cy="241.0" r="4.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
-<circle cx="221.3" cy="185.9" r="4.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
-<circle cx="304.0" cy="163.6" r="4.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
-<circle cx="386.7" cy="138.9" r="4.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
-<circle cx="469.3" cy="119.0" r="4.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
-<circle cx="552.0" cy="100.2" r="4.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
-<text x="564.0" y="104.2" fill="#0b0b0b" text-anchor="start" font-size="12">ApcuFuse 1.43 µs</text>
+<circle cx="97.3" cy="253.9" r="4.5" fill="#2a78d6" stroke="#ffffff" stroke-width="2"/>
+<circle cx="138.7" cy="241.0" r="4.5" fill="#2a78d6" stroke="#ffffff" stroke-width="2"/>
+<circle cx="221.3" cy="185.9" r="4.5" fill="#2a78d6" stroke="#ffffff" stroke-width="2"/>
+<circle cx="304.0" cy="163.6" r="4.5" fill="#2a78d6" stroke="#ffffff" stroke-width="2"/>
+<circle cx="386.7" cy="138.9" r="4.5" fill="#2a78d6" stroke="#ffffff" stroke-width="2"/>
+<circle cx="469.3" cy="119.0" r="4.5" fill="#2a78d6" stroke="#ffffff" stroke-width="2"/>
+<circle cx="552.0" cy="100.2" r="4.5" fill="#2a78d6" stroke="#ffffff" stroke-width="2"/>
+<text x="564.0" y="104.2" fill="#1f2328" text-anchor="start" font-size="12">ApcuFuse 1.43 µs</text>
 </svg>

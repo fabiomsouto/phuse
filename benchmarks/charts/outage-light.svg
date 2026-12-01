@@ -1,32 +1,32 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 320" width="720" height="320" role="img" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif"><title>Response time over time, with and without a fuse, when a dependency goes down for 3 seconds</title>
-<rect width="720" height="320" rx="6" fill="#fcfcfb"/>
-<text x="16.0" y="26.0" fill="#0b0b0b" text-anchor="start" font-size="15" font-weight="600">A dependency goes down for 3 seconds</text>
-<text x="16.0" y="45.0" fill="#52514e" text-anchor="start" font-size="12">95th percentile of the response time, in seconds</text>
-<rect x="184.0" y="92" width="192.0" height="176" fill="#f0efec"/>
-<text x="280.0" y="85.0" fill="#52514e" text-anchor="middle" font-size="12">dependency down</text>
-<line x1="56.0" y1="268.0" x2="696.0" y2="268.0" stroke="#c3c2b7" stroke-width="1"/>
-<text x="48.0" y="272.0" fill="#52514e" text-anchor="end" font-size="12" style="font-variant-numeric: tabular-nums">0</text>
-<line x1="56.0" y1="209.3" x2="696.0" y2="209.3" stroke="#e1e0d9" stroke-width="1"/>
-<text x="48.0" y="213.3" fill="#52514e" text-anchor="end" font-size="12" style="font-variant-numeric: tabular-nums">1</text>
-<line x1="56.0" y1="150.7" x2="696.0" y2="150.7" stroke="#e1e0d9" stroke-width="1"/>
-<text x="48.0" y="154.7" fill="#52514e" text-anchor="end" font-size="12" style="font-variant-numeric: tabular-nums">2</text>
-<line x1="56.0" y1="92.0" x2="696.0" y2="92.0" stroke="#e1e0d9" stroke-width="1"/>
-<text x="48.0" y="96.0" fill="#52514e" text-anchor="end" font-size="12" style="font-variant-numeric: tabular-nums">3</text>
-<text x="56.0" y="286.0" fill="#52514e" text-anchor="middle" font-size="12">0</text>
-<text x="184.0" y="286.0" fill="#52514e" text-anchor="middle" font-size="12">2</text>
-<text x="312.0" y="286.0" fill="#52514e" text-anchor="middle" font-size="12">4</text>
-<text x="440.0" y="286.0" fill="#52514e" text-anchor="middle" font-size="12">6</text>
-<text x="568.0" y="286.0" fill="#52514e" text-anchor="middle" font-size="12">8</text>
-<text x="696.0" y="286.0" fill="#52514e" text-anchor="middle" font-size="12">10</text>
-<text x="376.0" y="308.0" fill="#52514e" text-anchor="middle" font-size="12">when the request arrived, in seconds</text>
+<rect width="720" height="320" rx="6" fill="#ffffff"/>
+<text x="16.0" y="26.0" fill="#1f2328" text-anchor="start" font-size="15" font-weight="600">A dependency goes down for 3 seconds</text>
+<text x="16.0" y="45.0" fill="#59636e" text-anchor="start" font-size="12">95th percentile of the response time, in seconds</text>
+<rect x="184.0" y="92" width="192.0" height="176" fill="#f2f4f7"/>
+<text x="280.0" y="85.0" fill="#59636e" text-anchor="middle" font-size="12">dependency down</text>
+<line x1="56.0" y1="268.0" x2="696.0" y2="268.0" stroke="#c8d0d8" stroke-width="1"/>
+<text x="48.0" y="272.0" fill="#59636e" text-anchor="end" font-size="12" style="font-variant-numeric: tabular-nums">0</text>
+<line x1="56.0" y1="209.3" x2="696.0" y2="209.3" stroke="#e4e8ec" stroke-width="1"/>
+<text x="48.0" y="213.3" fill="#59636e" text-anchor="end" font-size="12" style="font-variant-numeric: tabular-nums">1</text>
+<line x1="56.0" y1="150.7" x2="696.0" y2="150.7" stroke="#e4e8ec" stroke-width="1"/>
+<text x="48.0" y="154.7" fill="#59636e" text-anchor="end" font-size="12" style="font-variant-numeric: tabular-nums">2</text>
+<line x1="56.0" y1="92.0" x2="696.0" y2="92.0" stroke="#e4e8ec" stroke-width="1"/>
+<text x="48.0" y="96.0" fill="#59636e" text-anchor="end" font-size="12" style="font-variant-numeric: tabular-nums">3</text>
+<text x="56.0" y="286.0" fill="#59636e" text-anchor="middle" font-size="12">0</text>
+<text x="184.0" y="286.0" fill="#59636e" text-anchor="middle" font-size="12">2</text>
+<text x="312.0" y="286.0" fill="#59636e" text-anchor="middle" font-size="12">4</text>
+<text x="440.0" y="286.0" fill="#59636e" text-anchor="middle" font-size="12">6</text>
+<text x="568.0" y="286.0" fill="#59636e" text-anchor="middle" font-size="12">8</text>
+<text x="696.0" y="286.0" fill="#59636e" text-anchor="middle" font-size="12">10</text>
+<text x="376.0" y="308.0" fill="#59636e" text-anchor="middle" font-size="12">when the request arrived, in seconds</text>
 <rect x="16" y="56" width="12" height="4" rx="2" fill="#898781"/>
-<text x="34.0" y="62.0" fill="#52514e" text-anchor="start" font-size="12">No fuse</text>
+<text x="34.0" y="62.0" fill="#59636e" text-anchor="start" font-size="12">No fuse</text>
 <rect x="100" y="56" width="12" height="4" rx="2" fill="#2a78d6"/>
-<text x="118.4" y="62.0" fill="#52514e" text-anchor="start" font-size="12">ApcuFuse</text>
+<text x="118.4" y="62.0" fill="#59636e" text-anchor="start" font-size="12">ApcuFuse</text>
 <polyline points="56.0,267.7 62.4,267.7 68.8,267.7 75.2,267.7 81.6,267.7 88.0,267.7 94.4,267.7 100.8,267.7 107.2,267.7 113.6,267.7 120.0,267.7 126.4,267.7 132.8,267.7 139.2,267.7 145.6,267.7 152.0,267.7 158.4,267.7 164.8,267.7 171.2,267.7 177.6,267.7 184.0,199.3 190.4,131.7 196.8,104.7 203.2,108.2 209.6,112.5 216.0,116.9 222.4,121.2 228.8,125.6 235.2,130.0 241.6,134.3 248.0,138.7 254.4,143.0 260.8,147.3 267.2,151.7 273.6,156.0 280.0,160.4 286.4,164.7 292.8,169.0 299.2,173.4 305.6,177.7 312.0,182.0 318.4,186.4 324.8,190.7 331.2,195.1 337.6,199.4 344.0,203.7 350.4,208.0 356.8,212.4 363.2,216.8 369.6,221.1 376.0,225.4 382.4,229.7 388.8,234.1 395.2,238.4 401.6,242.7 408.0,247.1 414.4,251.4 420.8,255.7 427.2,260.1 433.6,264.4 440.0,267.7 446.4,267.7 452.8,267.7 459.2,267.7 465.6,267.7 472.0,267.6 478.4,267.7 484.8,267.7 491.2,267.7 497.6,267.7 504.0,267.7 510.4,267.7 516.8,267.7 523.2,267.7 529.6,267.7 536.0,267.7 542.4,267.7 548.8,267.7 555.2,267.7 561.6,267.7 568.0,267.7 574.4,267.7 580.8,267.7 587.2,267.7 593.6,267.7 600.0,267.7 606.4,267.7 612.8,267.7 619.2,267.7 625.6,267.7 632.0,267.7 638.4,267.7 644.8,267.7 651.2,267.7 657.6,267.7 664.0,267.7 670.4,267.7 676.8,267.7 683.2,267.7 689.6,267.7" fill="none" stroke="#898781" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
 <polyline points="56.0,267.7 62.4,267.7 68.8,267.7 75.2,267.7 81.6,267.7 88.0,267.7 94.4,267.7 100.8,267.7 107.2,267.7 113.6,267.7 120.0,267.7 126.4,267.7 132.8,267.7 139.2,267.7 145.6,267.7 152.0,267.7 158.4,267.7 164.8,267.7 171.2,267.7 177.6,267.7 184.0,239.8 190.4,244.5 196.8,250.3 203.2,256.2 209.6,262.1 216.0,267.9 222.4,268.0 228.8,268.0 235.2,268.0 241.6,268.0 248.0,268.0 254.4,268.0 260.8,239.8 267.2,241.0 273.6,246.9 280.0,252.7 286.4,258.6 292.8,264.4 299.2,268.0 305.6,268.0 312.0,268.0 318.4,268.0 324.8,268.0 331.2,268.0 337.6,268.0 344.0,239.8 350.4,243.3 356.8,249.2 363.2,255.1 369.6,260.9 376.0,266.8 382.4,268.0 388.8,268.0 395.2,268.0 401.6,268.0 408.0,268.0 414.4,268.0 420.8,267.7 427.2,267.7 433.6,267.7 440.0,267.7 446.4,267.7 452.8,267.7 459.2,267.7 465.6,267.7 472.0,267.7 478.4,267.7 484.8,267.7 491.2,267.7 497.6,267.7 504.0,267.7 510.4,267.7 516.8,267.7 523.2,267.7 529.6,267.7 536.0,267.7 542.4,267.7 548.8,267.7 555.2,267.7 561.6,267.7 568.0,267.7 574.4,267.7 580.8,267.7 587.2,267.7 593.6,267.7 600.0,267.7 606.4,267.7 612.8,267.7 619.2,267.7 625.6,267.7 632.0,267.7 638.4,267.7 644.8,267.7 651.2,267.7 657.6,267.7 664.0,267.7 670.4,267.7 676.8,267.7 683.2,267.7 689.6,267.7" fill="none" stroke="#2a78d6" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-<circle cx="196.8" cy="104.7" r="4.5" fill="#898781" stroke="#fcfcfb" stroke-width="2"/>
-<text x="206.8" y="105.7" fill="#0b0b0b" text-anchor="start" font-size="12">2.8 s without a fuse</text>
-<circle cx="184.0" cy="239.8" r="4.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
-<text x="174.0" y="235.8" fill="#0b0b0b" text-anchor="end" font-size="12">0.5 s with a fuse</text>
+<circle cx="196.8" cy="104.7" r="4.5" fill="#898781" stroke="#ffffff" stroke-width="2"/>
+<text x="206.8" y="105.7" fill="#1f2328" text-anchor="start" font-size="12">2.8 s without a fuse</text>
+<circle cx="184.0" cy="239.8" r="4.5" fill="#2a78d6" stroke="#ffffff" stroke-width="2"/>
+<text x="174.0" y="235.8" fill="#1f2328" text-anchor="end" font-size="12">0.5 s with a fuse</text>
 </svg>
