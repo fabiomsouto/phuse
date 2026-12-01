@@ -3,16 +3,20 @@
     "description": "A no-frills fuse for PHP",
     "type": "library",
     "require": {
+      "php": ">=7.1",
       "symfony/polyfill-apcu": "^1.7.0"
     },
     "require-dev": {
-        "phpunit/phpunit": "^7.0"
+        "phpunit/phpunit": "^7.5 || ^8.5 || ^9.6"
     },
     "autoload": {
       "psr-4": { "fabiomsouto\\phuse\\": "src" }
     },
+    "autoload-dev": {
+      "psr-4": { "fabiomsouto\\phuse\\": "tests" }
+    },
     "suggest": {
-        "ext-apc": "Needed for APC-backed fuses"
+        "ext-apcu": "Needed for APC-backed fuses"
     },
     "license": "MIT",
     "authors": [

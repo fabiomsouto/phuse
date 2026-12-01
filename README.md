@@ -1,20 +1,44 @@
 # Phuse - A no-frills fuse implementation for PHP
-This applications implements fuses for PHP. Right now it offers an APC-backed unsafe fuse.
+This library implements fuses for PHP. It offers an APCu-backed fuse that is safe to use from many processes at once.
 It is greatly inspired by [jlouis](https://github.com/jlouis)' implementation of fuses in erlang, which you can find [here](https://github.com/jlouis/fuse).
 
-[![Build Status](https://travis-ci.org/fabiomsouto/phuse.svg?branch=master)](https://travis-ci.org/fabiomsouto/phuse)
+[![Tests](https://github.com/fabiomsouto/phuse/actions/workflows/tests.yml/badge.svg?branch=master)](https://github.com/fabiomsouto/phuse/actions/workflows/tests.yml)
 
 ## Installation
 
-Instalation is as simple as running
+Installation is as simple as running
 
 ```bash
 $ composer require fabiomsouto/phuse
 ```
 
+You need PHP 7.1 or later, and the [APCu](https://www.php.net/manual/en/book.apcu.php) extension.
+PHP 8.6 needs an APCu version later than 5.1.28.
+Keep in mind that APCu is disabled by default on the command line. If it's installed but disabled, the fuse can't store
+its state, so it never blows. To use fuses in CLI scripts, set `apc.enable_cli=1` in your php.ini.
+
 ## Changelog
 
 This project follows [semantic versioning](http://semver.org).
+
+### 2.1.0
+[Added]
+- ApcuFuse: an APCu-backed fuse that is safe to use from many processes at once. Get one with `FuseBox::getApcuInstance`.
+- Documentation: which PHP processes share a fuse, and what is unsafe about UnsafeAPCFuse.
+
+[Fixed]
+- Melting a blown fuse no longer delays its restart, nor notifies the observers again. Under sustained failures, the fuse
+could stay blown forever.
+- A fuse that was blowing could be restarted right away, if another process checked it at the same time.
+- A melt that happens after the restart period, but before the fuse is checked, now counts towards the new window.
+- Observers are no longer skipped when another observer detaches itself, or triggers a notification, during an update.
+- Deprecation notices in PHP 8.5.
+- Documentation: a fuse tolerates `$M` melts, and blows on the next one. `melt()` doesn't return a value.
+
+[Changed]
+- The minimum PHP version is now declared in composer.json. It is 7.1, which the code already needed since 2.0.0.
+- Suggest the APCu extension instead of APC.
+- The unit tests run on PHP 7.1 to 8.6, using GitHub Actions instead of Travis.
 
 ### 2.0.0
 [Changed] 
@@ -69,18 +93,18 @@ Easy peasy. Start by instantiating a fuse:
 $M = 10;
 $T = 100;
 $R = 1000;
-$fuse = FuseBox::getUnsafeApcInstance("database", $M, $T, $R);
+$fuse = FuseBox::getApcuInstance("database", $M, $T, $R);
 ```
-This will setup a fuse, named `database`. `$M` is the number of melts the fuse can withstand until it melts. `$T` is the
-time interval during which these melts can occur. So in this case, if 10 melts happen in 100ms, the fuse blows. After the
-fuse blows, it will only restart after `$R` ms, in this case 1000ms.
+This will setup a fuse, named `database`. `$M` is the number of melts the fuse can withstand. `$T` is the
+time interval during which these melts can occur. So in this case, the fuse tolerates 10 melts in 100ms, and the 11th one
+blows it. After the fuse blows, it will only restart after `$R` ms, in this case 1000ms. Melting a blown fuse has no effect.
 
 After your fuse is setup, your app can ask about its state:
 ```php
 $M = 10;
 $T = 100;
 $R = 1000;
-$fuse = FuseBox::getUnsafeApcInstance("database", $M, $T, $R);
+$fuse = FuseBox::getApcuInstance("database", $M, $T, $R);
 if ($fuse->ok()) {
     // do whatever
 }
@@ -91,7 +115,7 @@ This is the happy situation. But now let's say that you're doing a POST to some 
 $M = 10;
 $T = 100;
 $R = 1000;
-$fuse = FuseBox::getUnsafeApcInstance("database", $M, $T, $R);
+$fuse = FuseBox::getApcuInstance("database", $M, $T, $R);
 
 ...
 
@@ -105,13 +129,37 @@ catch (Exception $e) {
 You're signaling the fuse that something's wrong. If the fuse melts too many times in a certain time frame, it blows, and
 stays that way until it cools down.
 
+## Which fuse should I use?
+Use `FuseBox::getApcuInstance`. It only uses atomic APCu operations, so concurrent melts are all counted, and exactly one
+process blows or restarts the fuse, and notifies its observers.
+
+`FuseBox::getUnsafeApcInstance` is still available, but processes running in parallel can overwrite each other's data. A
+burst of failures might not blow the fuse, a newer blow might be undone, and more than one process might notify its
+observers. The two fuses don't share their state, so a fuse starts afresh when you switch.
+
+## Which processes share a fuse?
+Fuses are shared by the processes that share the APCu memory:
+
+| Setup | Is the fuse shared? |
+|---|---|
+| PHP-FPM, with nginx or Apache (mod_proxy_fcgi) | Yes, between all the pools of the same PHP-FPM master |
+| Apache prefork with mod_php | Yes, between all the Apache processes |
+| Apache with mod_fcgid | No, each PHP process has its own fuse |
+| Command line | No, each script has its own fuse, and it's lost when the script ends |
+
+Keep in mind that:
+- Names must be unique among everything that shares a fuse. If two applications in the same PHP-FPM master both have a
+`database` fuse, it's the same fuse.
+- Fuses are not shared between servers.
+- Restarting or reloading PHP resets the fuses, and so does clearing APCu. APCu might also drop them if it runs out of memory.
+
 ## How do I monitor the fuses?
 Every fuse that inherits from the Fuse interface is also an SplSubject. As such, you can create a SplObserver and register
 it along the fuse. Each time the fuse blows or restarts, the Observer will be notified:
 
 ```php
 class AFuseObserver implements SplObserver {
-    public function update(SplSubject $subject)
+    public function update(SplSubject $subject): void
     {
         $blown = $subject->blown();
         echo "This fuse is now ";
@@ -124,7 +172,7 @@ class AFuseObserver implements SplObserver {
 $M = 10;
 $T = 100;
 $R = 1000;
-$fuse = FuseBox::getUnsafeApcInstance("database", $M, $T, $R);
+$fuse = FuseBox::getApcuInstance("database", $M, $T, $R);
 $observer = new AFuseObserver();
 $fuse->attach($observer);
 
@@ -145,4 +193,12 @@ a lot of observers in each fuse, as notifying all of them is an O(n) operation.
 This will be available soon.
 
 ## Tests
-Some PHPUnit tests are provided. If you want to contribute, make sure to provide unit tests for your contributions.
+Some PHPUnit tests are provided. To run them, you need APCu enabled on the command line (on PHP 7.1 and 7.2, use
+`composer update`, as the lock file is for later versions):
+
+```bash
+$ composer install
+$ php -d apc.enable_cli=1 vendor/bin/phpunit
+```
+
+If you want to contribute, make sure to provide unit tests for your contributions.

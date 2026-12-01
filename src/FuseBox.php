@@ -11,7 +11,21 @@ namespace fabiomsouto\phuse;
 class FuseBox {
 
     /**
-     * Returns an APC-backed fuse.
+     * Returns an APCu-backed fuse, which is safe to use from many processes at once.
+     *
+     * @param string $name
+     * @param int $M
+     * @param int $T
+     * @param int $R
+     * @return ApcuFuse
+     */
+    public static function getApcuInstance($name, $M = 10, $T = 100, $R = 1000) {
+        return new ApcuFuse($name, $M, $T, $R);
+    }
+
+    /**
+     * Returns an APC-backed fuse, which might lose data if used from many processes at once.
+     * Prefer getApcuInstance().
      *
      * @param string $name
      * @param int $M
