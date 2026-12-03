@@ -16,11 +16,13 @@ const BOTTOM = 52;
 const THEMES = [
     'light' => [
         'surface' => '#ffffff', 'ink' => '#1f2328', 'secondary' => '#59636e', 'grid' => '#e4e8ec', 'axis' => '#c8d0d8',
-        'ApcuFuse' => '#2a78d6', 'UnsafeAPCFuse' => '#eb6834', 'No fuse' => '#898781', 'band' => '#f2f4f7',
+        'ApcuFuse' => '#2a78d6', 'UnsafeAPCFuse' => '#eb6834', 'ApcuFuse, half-open' => '#1baf7a', 'No fuse' => '#898781',
+        'band' => '#f2f4f7',
     ],
     'dark' => [
         'surface' => '#0d1117', 'ink' => '#f0f6fc', 'secondary' => '#9198a1', 'grid' => '#21262d', 'axis' => '#3d444d',
-        'ApcuFuse' => '#3987e5', 'UnsafeAPCFuse' => '#d95926', 'No fuse' => '#898781', 'band' => '#161b22',
+        'ApcuFuse' => '#3987e5', 'UnsafeAPCFuse' => '#d95926', 'ApcuFuse, half-open' => '#199e70', 'No fuse' => '#898781',
+        'band' => '#161b22',
     ],
 ];
 
@@ -163,21 +165,34 @@ foreach (THEMES as $name => $theme) {
     $chart->band($outage['from'], $outage['to'], 'dependency down');
     $chart->yAxis(['0' => '0', '1' => '1', '2' => '2', '3' => '3']);
     $chart->xAxis(['0' => '0', '2' => '2', '4' => '4', '6' => '6', '8' => '8', '10' => '10'], 'when the request arrived, in seconds');
-    $chart->legend(['No fuse', 'ApcuFuse']);
+    $chart->legend(['No fuse', 'ApcuFuse', 'ApcuFuse, half-open']);
     $seconds = function ($ms) {
         return $ms / 1000;
     };
     $without = array_map($seconds, $outage['p95']['No fuse']);
     $with = array_map($seconds, $outage['p95']['ApcuFuse']);
     $chart->series($without, 'No fuse');
+    $halfOpen = array_map($seconds, $outage['p95']['ApcuFuse, half-open']);
     $chart->series($with, 'ApcuFuse');
+    $chart->series($halfOpen, 'ApcuFuse, half-open');
     $peak = array_keys($without, max($without))[0];
     $chart->dot((float) $peak, $without[$peak], 'No fuse');
     $chart->text($chart->x((float) $peak) + 10, $chart->y($without[$peak]) + 1, sprintf('%.1f s without a fuse', $without[$peak]), 'ink');
     $peak = array_keys($with, max($with))[0];
     $chart->dot((float) $peak, $with[$peak], 'ApcuFuse');
     $chart->text($chart->x((float) $peak) - 10, $chart->y($with[$peak]) - 4, sprintf('%.1f s with a fuse', $with[$peak]), 'ink', 'end');
-    $chart->save("$directory/outage-$name.svg", 'Response time over time, with and without a fuse, when a dependency goes down for 3 seconds');
+    // after the fuse blows for the first time, which is the same with and without half-open
+    $later = array_filter($halfOpen, function ($time) use ($outage) {
+        return $time >= $outage['from'] + 1;
+    }, ARRAY_FILTER_USE_KEY);
+    $peak = array_keys($later, max($later))[0];
+    $chart->dot((float) $peak, $halfOpen[$peak], 'ApcuFuse, half-open');
+    // the lines are close together there, so put the label above them, with a leader line
+    $labelX = $chart->x((float) $peak) - 14;
+    $labelY = $chart->y(0.65);
+    $chart->line($labelX + 4, $labelY + 4, $chart->x((float) $peak) - 3, $chart->y($halfOpen[$peak]) - 5, 'secondary');
+    $chart->text($labelX, $labelY, sprintf('%.1f s half-open', $halfOpen[$peak]), 'ink', 'end');
+    $chart->save("$directory/outage-$name.svg", 'Response time over time, without a fuse, with a fuse, and with a half-open fuse, when a dependency goes down for 3 seconds');
 
     // the bursts
     $burst = $results['burst'];
