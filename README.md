@@ -21,7 +21,7 @@ its state, so it never blows. To use fuses in CLI scripts, set `apc.enable_cli=1
 
 This project follows [semantic versioning](http://semver.org).
 
-### Unreleased
+### 2.2.0
 [Added]
 - A half-open state for ApcuFuse. After the restart period, the fuse lets a single call through, and only restarts once that
 call reports that it worked, with `heal()`. It's off unless you set the new `$P` argument.
