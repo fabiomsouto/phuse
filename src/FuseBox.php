@@ -17,10 +17,11 @@ class FuseBox {
      * @param int $M
      * @param int $T
      * @param int $R
+     * @param int|null $P Set it to make the fuse half-open after the restart period. See ApcuFuse.
      * @return ApcuFuse
      */
-    public static function getApcuInstance($name, $M = 10, $T = 100, $R = 1000) {
-        return new ApcuFuse($name, $M, $T, $R);
+    public static function getApcuInstance($name, $M = 10, $T = 100, $R = 1000, $P = null) {
+        return new ApcuFuse($name, $M, $T, $R, $P);
     }
 
     /**

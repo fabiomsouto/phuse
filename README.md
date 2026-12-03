@@ -21,6 +21,11 @@ its state, so it never blows. To use fuses in CLI scripts, set `apc.enable_cli=1
 
 This project follows [semantic versioning](http://semver.org).
 
+### Unreleased
+[Added]
+- A half-open state for ApcuFuse. After the restart period, the fuse lets a single call through, and only restarts once that
+call reports that it worked, with `heal()`. It's off unless you set the new `$P` argument.
+
 ### 2.1.0
 [Added]
 - ApcuFuse: an APCu-backed fuse that is safe to use from many processes at once. Get one with `FuseBox::getApcuInstance`.
@@ -129,6 +134,39 @@ catch (Exception $e) {
 You're signaling the fuse that something's wrong. If the fuse melts too many times in a certain time frame, it blows, and
 stays that way until it cools down.
 
+## How do I make a fuse half-open?
+By default, a fuse is ok again as soon as the restart period is over, and every request calls your dependency again. If it's
+still down, they all wait for it before the fuse blows again.
+
+A half-open fuse lets a single call through instead, the probe. It only restarts once the probe reports that it worked:
+```php
+$M = 10;
+$T = 1000;
+$R = 1000;
+$P = 500;
+$fuse = FuseBox::getApcuInstance("database", $M, $T, $R, $P);
+
+if ($fuse->ok()) {
+    try {
+        $result = $curl->post($url, $data);
+        $fuse->heal();
+    }
+    catch (Exception $e) {
+        $fuse->melt();
+    }
+}
+```
+If the probe melts the fuse, it stays blown for another `$R` ms. If it doesn't report back within `$P` ms, e.g. because the
+process died, the next request becomes the probe. So, set `$P` higher than your dependency's timeout.
+
+Keep in mind that:
+- You must call `heal()` after the calls that work, or the fuse never restarts after it blows. On a fuse that isn't
+half-open, or isn't the probe, `heal()` does nothing and costs almost nothing.
+- After the restart period, the first request that calls `ok()` or `blown()` becomes the probe. So, only ask right before
+you call your dependency.
+- Report back on the same fuse object that you asked.
+- Half-open is only available with `FuseBox::getApcuInstance`.
+
 ## Which fuse should I use?
 Use `FuseBox::getApcuInstance`. It only uses atomic APCu operations, so concurrent melts are all counted, and exactly one
 process blows or restarts the fuse, and notifies its observers.
@@ -196,21 +234,25 @@ are in this repository.
 
 ### What does a fuse buy me?
 This simulates 8 workers that get 400 requests per second. Each request calls a dependency that takes 5 ms, until it goes
-down for 3 seconds, and calls time out after 250 ms. The fuse has `$M = 3`, `$T = 1000` and `$R = 1000`.
+down for 3 seconds, and calls time out after 250 ms. The fuses have `$M = 3`, `$T = 1000` and `$R = 1000`, and the
+half-open one has `$P = 500`. When a fuse is blown, the request is answered right away, as if it had a fallback.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="benchmarks/charts/outage-dark.svg">
-  <img src="benchmarks/charts/outage-light.svg" alt="Response time over time, with and without a fuse, when a dependency goes down for 3 seconds. It peaks at 2.8 seconds without a fuse, and at 0.5 seconds with a fuse.">
+  <img src="benchmarks/charts/outage-light.svg" alt="Response time over time, with and without a fuse, when a dependency goes down for 3 seconds. It peaks at 2.8 seconds without a fuse, and at 0.5 seconds with a fuse. Each time the fuse tries again, it takes 0.5 seconds without half-open, and 0.2 with it.">
 </picture>
 
-| | No fuse | ApcuFuse |
-|---|---:|---:|
-| Requests slower than 100 ms, out of 4,000 | 1,544 | 309 |
-| Slowest response | 2.8 s | 0.5 s |
-| Slow requests after the dependency is back | for 0.9 s | none |
+| | No fuse | ApcuFuse | ApcuFuse, half-open |
+|---|---:|---:|---:|
+| Requests slower than 100 ms, out of 4,000 | 1,541 | 309 | 119 |
+| Slowest response | 2.8 s | 0.5 s | 0.5 s |
+| Slow requests after the dependency is back | for 0.9 s | none | none |
+| Answered without calling the dependency | 0 | 1,479 | 1,495 |
 
 Without a fuse, all the workers wait for the dependency, and requests queue up behind them. With a fuse, only a few requests
-wait for it, each time that the fuse restarts. The others fail fast.
+wait for it, each time that the fuse restarts. The others fail fast. A half-open fuse sends a single request when it tries
+again, so fewer requests are slow. Both fuses also answer some requests without the dependency after it's back, until they
+try again.
 
 **Choose `$M` and `$T` for your workload.** Workers that wait for a timeout can't melt the fuse more often than they time
 out: at most about `workers * $T / timeout` times in a window, or once per worker if `$T` is shorter than the timeout. `$M`

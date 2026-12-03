@@ -4,6 +4,8 @@
  * Measures the fuses, and prints the results as JSON. It needs the APCu, pcntl and posix extensions:
  *
  *   php -d apc.enable_cli=1 -d apc.shm_size=256M benchmarks/bench.php > benchmarks/results.json
+ *
+ * To run some of them, name them: benchmarks/bench.php outage
  */
 
 namespace fabiomsouto\phuse;
@@ -240,24 +242,25 @@ function outage()
     list($from, $to, $end) = [2, 5, 10];
     $results = ['from' => $from, 'to' => $to];
 
-    foreach (['No fuse' => false, 'ApcuFuse' => true] as $name => $hasFuse) {
+    foreach (['No fuse' => null, 'ApcuFuse' => [3, 1000, 1000], 'ApcuFuse, half-open' => [3, 1000, 1000, 500]] as $name => $settings) {
         apcu_clear_cache();
         $start = \microtime(true) + 0.3;
-        $responses = inProcesses($workers, function ($worker) use ($workers, $rate, $healthy, $timeout, $from, $to, $end, $start, $hasFuse) {
-            $fuse = new ApcuFuse('outage', 3, 1000, 1000);
+        $responses = inProcesses($workers, function ($worker) use ($workers, $rate, $healthy, $timeout, $from, $to, $end, $start, $settings) {
+            $fuse = $settings === null ? null : new ApcuFuse('outage', ...$settings);
             $responses = [];
             for ($i = $worker; $i < $rate * $end; $i += $workers) {
                 $arrival = $start + $i / $rate;
                 usleep((int) max(0, ($arrival - \microtime(true)) * 1e6));
-                if (!$hasFuse || $fuse->ok()) {
+                $called = $fuse === null || $fuse->ok();
+                if ($called) {
                     $now = \microtime(true) - $start;
                     $down = $now >= $from && $now < $to;
                     usleep((int) (1e6 * ($down ? $timeout : $healthy)));
-                    if ($down && $hasFuse) {
-                        $fuse->melt();
+                    if ($fuse !== null) {
+                        $down ? $fuse->melt() : $fuse->heal();
                     }
                 }
-                $responses[] = [$arrival - $start, (\microtime(true) - $arrival) * 1000];
+                $responses[] = [$arrival - $start, (\microtime(true) - $arrival) * 1000, $called];
             }
             return $responses;
         });
@@ -279,6 +282,7 @@ function outage()
             'requests' => count($all),
             'slower than 100 ms' => count($slow),
             'worst (ms)' => round(max(array_column($all, 1))),
+            'without calling the dependency' => count($all) - array_sum(array_column($all, 2)),
             'recovered after (s)' => recovery($all, $to),
         ];
     }
@@ -304,7 +308,7 @@ if (!function_exists('apcu_enabled') || !apcu_enabled()) {
 
 $results = ['environment' => ['PHP' => PHP_VERSION, 'APCu' => phpversion('apcu'), 'cores' => (int) shell_exec('nproc')]];
 warmUp();
-foreach (['cost', 'melt_cost_by_M', 'contention', 'burst', 'outage'] as $benchmark) {
+foreach (array_slice($argv, 1) ?: ['cost', 'melt_cost_by_M', 'contention', 'burst', 'outage'] as $benchmark) {
     $reference = reference();
     $results[$benchmark] = (__NAMESPACE__ . '\\' . $benchmark)();
     $results['reference'][$benchmark] = [$reference, reference()];
